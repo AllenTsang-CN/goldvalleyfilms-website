@@ -17,12 +17,12 @@ export function Logo({ className, compact = false }: { className?: string; compa
       </span>
       {!compact && (
         <span className="flex flex-col leading-none">
-          <span className="font-display text-[15px] font-semibold tracking-wide text-foreground">
-            Gold Valley
+          <span className="font-display text-[15px] font-semibold tracking-wide text-foreground whitespace-nowrap">
+            Gold Valley Films
           </span>
-          <span className="text-[10px] font-medium uppercase tracking-[0.34em] text-gold-300/80">
-          Films Int'l
-        </span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-300/80 whitespace-nowrap">
+            International
+          </span>
         </span>
       )}
     </a>
