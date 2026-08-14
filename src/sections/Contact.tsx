@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ArrowUpRight, Mail, Phone, MapPin, Instagram, Linkedin, Video } from "lucide-react"
+import { ArrowUpRight, Mail, MapPin, Instagram, Linkedin, Video } from "lucide-react"
 import { contact, site } from "@/lib/content"
 
 export function Contact() {
@@ -26,15 +26,6 @@ export function Contact() {
                 <Mail className="h-5 w-5 text-gold-300" />
               </span>
               {contact.email}
-            </a>
-            <a
-              href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}
-              className="flex items-center gap-4 text-foreground/80 transition-colors hover:text-gold-300"
-            >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">
-                <Phone className="h-5 w-5 text-gold-300" />
-              </span>
-              {contact.phone}
             </a>
             <div className="flex items-center gap-4 text-foreground/80">
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">

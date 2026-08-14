@@ -6,7 +6,6 @@ export const site = {
     "An independent animation studio and sales label representing theatrical-quality animated feature films for the global market — available for international sales, distribution and co-production.",
   email: "sales@goldvalleyfilms.com",
   press: "press@goldvalleyfilms.com",
-  phone: "+1 (310) 555-0142",
   studio: "Los Angeles, California",
   futureHub: "Hong Kong (opening soon)",
   social: {
@@ -257,6 +256,5 @@ export const contact = {
   subtitle:
     "We represent finished films, develop co-productions, and structure sales across territories. Tell us what you're building — we'll tell you how we can help.",
   email: site.email,
-  phone: site.phone,
   studio: site.studio,
 }
