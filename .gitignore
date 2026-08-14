@@ -1,0 +1,21 @@
+# dependencies
+node_modules
+
+# production build (Cloudflare Pages builds this)
+dist
+
+# logs
+*.log
+npm-debug.log*
+
+# env
+.env
+.env.local
+.env.*.local
+
+# macOS
+.DS_Store
+
+# editor
+.vscode
+.idea
