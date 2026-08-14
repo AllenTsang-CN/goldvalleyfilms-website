@@ -19,3 +19,6 @@ npm-debug.log*
 # editor
 .vscode
 .idea
+
+# EdgeOne deploy artifacts
+.edgeone
