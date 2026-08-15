@@ -42,7 +42,12 @@ function FilmCard({ film, index }: { film: Film; index: number }) {
               <div className="overflow-hidden">
                 <p className="pt-3 text-sm leading-relaxed text-white/80">{film.logline}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/65">
-                  {film.director && <span>Dir. {film.director}</span>}
+                  {film.director && (
+                    <span>
+                      Dir.{" "}
+                      {Array.isArray(film.director) ? film.director.join(" & ") : film.director}
+                    </span>
+                  )}
                   {film.runtime && (
                     <>
                       <span className="h-1 w-1 rounded-full bg-white/40" />

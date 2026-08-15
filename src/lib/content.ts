@@ -46,6 +46,8 @@ export type Territory = {
   sold?: string[]
   /** Currently available for sale, license or co-production. */
   available?: string[]
+  /** Regions excluded from a worldwide availability (shown under the Available group). */
+  excluded?: string[]
   /** Under negotiation or in discussion. */
   discussion?: string[]
 }
@@ -55,7 +57,7 @@ export type Film = {
   slug: string
   title: string
   genre: string
-  director?: string
+  director?: string | string[]
   runtime?: string
   year?: string
   language?: string
@@ -72,6 +74,36 @@ export type Film = {
 }
 
 export const films: Film[] = [
+  {
+    slug: "nils-holgersson-the-new-adventure",
+    title: "Nils Holgersson, The New Adventure",
+    genre: "Kids & Family · Animation",
+    director: [
+      "Jason Reisig (Known for Smallfoot)",
+      "Leo Liao (Known for Little Emma)",
+    ],
+    runtime: "85 min",
+    year: "2026",
+    language: "English",
+    status: "Post Production · Footage on request",
+    logline:
+      "A heartwarming story about a young boy's magical journey and the power of imagination.",
+    synopsis:
+      "A fresh reimagining of the beloved classic. When mischievous Nils is shrunk by a magical gnome and carried off by a flock of wild geese, he begins a soaring journey across mountains, forests and fjords — learning kindness, courage and what it means to be part of something bigger than himself. A new adventure built for a new generation of families.",
+    highlights: [
+      "Modern reboot of a timeless children's classic",
+      "Co-directed by Jason Reisig (Smallfoot) and Leo Liao (Little Emma)",
+      "Footage available on request for qualified buyers",
+    ],
+    territories: {
+      available: ["Worldwide"],
+      excluded: ["Middle East", "Russia", "Ukraine", "Baltics", "Turkey", "Greece", "Switzerland"],
+      discussion: ["Germany", "Nordics", "United Kingdom"],
+    },
+    poster: "/posters/nils.jpg",
+    trailer: null,
+    availability: "Footage on request",
+  },
   {
     slug: "my-grandfather-is-a-nihonjin",
     title: "My Grandfather is A Nihonjin",
@@ -148,32 +180,6 @@ export const films: Film[] = [
     poster: "/posters/emmas.jpg",
     trailer: "https://vimeo.com/911810042",
     availability: "Available now",
-  },
-  {
-    slug: "nils-holgersson-the-new-adventure",
-    title: "Nils Holgersson, The New Adventure",
-    genre: "Kids & Family · Animation",
-    director: "Jason Reisig",
-    runtime: "85 min",
-    year: "2025",
-    language: "English",
-    status: "In Production · Footage on request",
-    logline:
-      "A heartwarming story about a young boy's magical journey and the power of imagination.",
-    synopsis:
-      "A fresh reimagining of the beloved classic. When mischievous Nils is shrunk by a magical gnome and carried off by a flock of wild geese, he begins a soaring journey across mountains, forests and fjords — learning kindness, courage and what it means to be part of something bigger than himself. A new adventure built for a new generation of families.",
-    highlights: [
-      "Modern reboot of a timeless children's classic",
-      "High-end CG animation from an experienced feature team",
-      "Footage available on request for qualified buyers",
-    ],
-    territories: {
-      available: ["Worldwide"],
-      discussion: ["Germany", "Nordics", "United Kingdom"],
-    },
-    poster: "/posters/nils.jpg",
-    trailer: null,
-    availability: "Footage on request",
   },
   {
     slug: "cinderella-and-the-little-sorcerer",
