@@ -8,23 +8,36 @@ import { Process } from "@/sections/Process"
 import { News } from "@/sections/News"
 import { Contact } from "@/sections/Contact"
 import { Footer } from "@/sections/Footer"
+import { FilmDetail } from "@/sections/FilmDetail"
 import { useScrollReveal } from "@/hooks/useReveal"
+import { useHashRoute } from "@/hooks/useHashRoute"
+import { getFilmBySlug, films } from "@/lib/content"
+
+function HomePage() {
+  useScrollReveal()
+  return (
+    <>
+      <Hero />
+      <FeaturedFilms />
+      <About />
+      <Stats />
+      <Services />
+      <Process />
+      <News />
+      <Contact />
+    </>
+  )
+}
 
 function App() {
-  useScrollReveal()
+  const route = useHashRoute()
+  const film = route.name === "film" ? (getFilmBySlug(route.slug) ?? films[0]) : null
 
   return (
     <div className="relative min-h-screen bg-background">
       <Navbar />
       <main>
-        <Hero />
-        <FeaturedFilms />
-        <About />
-        <Stats />
-        <Services />
-        <Process />
-        <News />
-        <Contact />
+        {film ? <FilmDetail film={film} /> : <HomePage />}
       </main>
       <Footer />
     </div>
