@@ -75,8 +75,8 @@ export type Film = {
 
 export const films: Film[] = [
   {
-    slug: "nils-holgersson-the-new-adventure",
-    title: "Nils Holgersson, The New Adventure",
+    slug: "nils-the-new-adventure",
+    title: "NILS, THE NEW ADVENTURE",
     genre: "Kids & Family · Animation",
     director: [
       "Jason Reisig (Known for Smallfoot)",
@@ -287,8 +287,14 @@ export const films: Film[] = [
   },
 ]
 
+/** Legacy slugs kept working for links already in circulation. */
+const legacySlugAliases: Record<string, string> = {
+  "nils-holgersson-the-new-adventure": "nils-the-new-adventure",
+}
+
 export function getFilmBySlug(slug: string): Film | undefined {
-  return films.find((f) => f.slug === slug)
+  const canonical = legacySlugAliases[slug] ?? slug
+  return films.find((f) => f.slug === canonical)
 }
 
 export const about = {
